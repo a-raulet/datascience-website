@@ -35,7 +35,7 @@ This project implements a **complete causal inference platform** that answers th
 
 Rather than a simple significance test (p-value), the Bayesian approach provides:
 
-- **95% credible interval** for the lift
+- **94% credible interval (HDI)** for the lift
 - **Probability that treatment is better** (P(Best))
 - **Complete distribution** of the effect
 
@@ -55,9 +55,9 @@ FastAPI to serve real-time recommendations based on customer features.
 
 | Group | Conversion Rate | Lift vs Control | P(Best) |
 |-------|----------------|-----------------|---------|
-| Control | ~5.0% | - | 0.00 |
-| Mens E-Mail | ~5.8% | +16% | **0.92** |
-| Womens E-Mail | ~5.4% | +8% | 0.78 |
+| Control | 0.58% | - | 0.0000 |
+| Mens E-Mail | 1.26% | +120% (94% HDI: +74% to +164%) | **0.9999** |
+| Womens E-Mail | 0.89% | +55% (94% HDI: +23% to +89%) | 0.0001 |
 
 ### Heterogeneous Effects
 

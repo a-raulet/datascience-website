@@ -35,7 +35,7 @@ Complete A/B testing platform combining Bayesian analysis and Causal ML to go be
 - **FastAPI** for real-time recommendation
 - **Streamlit Dashboard** for results exploration
 
-**Results**: On 64,000 e-commerce customers, identified +16% lift for "Mens" emails vs +8% for "Womens".
+**Results**: On 64,000 e-commerce customers, the "Mens" email raises conversion from 0.58% to 1.26% (+120%, probability of being the best option: 0.9999), against +55% for "Womens".
 
 **Technologies**: Python, PyMC, CausalML, SHAP, FastAPI, Streamlit
 

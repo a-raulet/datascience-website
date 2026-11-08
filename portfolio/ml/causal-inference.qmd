@@ -66,7 +66,7 @@ with pm.Model() as ab_model:
 
 **Résultats interprétables** :
 
-- Intervalle de crédibilité à 95% du lift
+- Intervalle de crédibilité (HDI à 94%) du lift
 - Probabilité que le traitement soit meilleur (P(Best))
 - Distribution complète de l'effet
 
@@ -136,9 +136,9 @@ def recommend_treatment(customer: Customer):
 
 | Groupe | Taux de conversion | Lift vs Contrôle | P(Best) |
 |--------|-------------------|------------------|---------|
-| Contrôle | ~5.0% | - | 0.00 |
-| Mens E-Mail | ~5.8% | +16% | **0.92** |
-| Womens E-Mail | ~5.4% | +8% | 0.78 |
+| Contrôle | 0.58% | - | 0.0000 |
+| Mens E-Mail | 1.26% | +120% (HDI 94% : +74% à +164%) | **0.9999** |
+| Womens E-Mail | 0.89% | +55% (HDI 94% : +23% à +89%) | 0.0001 |
 
 ### Effets Hétérogènes
 
