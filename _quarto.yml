@@ -49,6 +49,18 @@ website:
         href: "/index.en.html"
       - text: "🇯🇵"
         href: "/index.ja.html"
+  # Commun aux trois langues : contenu neutre, sans texte à traduire.
+  # Ajouter le lien vers les mentions légales quand _mentions-legales.qmd sera complété.
+  page-footer:
+    left: "© Arnaud Raulet · Tokyo"
+    center: "[arnaud@consulting.arnaudraulet.com](mailto:arnaud@consulting.arnaudraulet.com)"
+    right:
+      - icon: linkedin
+        href: https://linkedin.com/in/arnaud-raulet-13308310/
+        aria-label: LinkedIn
+      - icon: github
+        href: https://github.com/a-raulet
+        aria-label: GitHub
 
 
 format:
@@ -59,8 +71,8 @@ format:
     code-fold: true
     html-math-method: katex
     include-in-header:
-      - file: _includes/umami.html
       - file: _includes/nav-i18n.html
+      - file: _includes/umami.html
     include-after-body:
       - file: _includes/tracking-loader.html
 

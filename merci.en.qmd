@@ -1,0 +1,17 @@
+---
+title: "Message received"
+pagetitle: "Message received | Arnaud Raulet"
+lang: en
+search: false
+format:
+  html:
+    toc: false
+    include-in-header:
+      text: '<meta name="robots" content="noindex">'
+---
+
+Thank you. I will reply by email, to the address you provided.
+
+You can also [book a thirty-minute call directly](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=).
+
+[Back to home](/index.en){.btn .btn-outline-secondary}

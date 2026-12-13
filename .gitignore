@@ -65,3 +65,12 @@ build/
 node_modules/
 **/*.quarto_ipynb
 CLAUDE.md
+# === Claude Code (réglages locaux) ===
+.claude/
+# === Fichiers internes, gardés hors du dépôt public ===
+# Gabarits non rendus : mentions d'employeur, de sources et de client
+blog/posts/_template-radar.qmd
+portfolio/_etude-de-cas*.qmd
+# Notes de travail du tracking (la spec docs/tracking-plan.md reste publique)
+docs/tracking-coverage.md
+docs/tracking-validation-*.md

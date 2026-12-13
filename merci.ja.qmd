@@ -1,0 +1,17 @@
+---
+title: "送信が完了しました"
+pagetitle: "送信完了 | ローレ・アルノ"
+lang: ja
+search: false
+format:
+  html:
+    toc: false
+    include-in-header:
+      text: '<meta name="robots" content="noindex">'
+---
+
+お問い合わせありがとうございます。ご入力いただいたメールアドレス宛にご返信いたします。
+
+[30分のオンライン面談を直接ご予約](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=)いただくことも可能です。
+
+[ホームに戻る](/index.ja){.btn .btn-outline-secondary}

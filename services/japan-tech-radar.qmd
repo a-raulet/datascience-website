@@ -42,7 +42,7 @@ En 3 à 4 semaines, j'analyse les dépôts de brevets des acteurs japonais de vo
 
 ---
 
-## Exemple de livrable
+## Exemple de livrable {#livrable}
 
 Un rapport JapanTechRadar type contient :
 
@@ -72,7 +72,7 @@ Automobile et mobilité · Aérospatial et défense · Énergie · Matériaux av
 
 ---
 
-## Tarifs et délais
+## Tarifs et délais {#tarifs}
 
 Pour commencer : le **rapport pilote**, à périmètre réduit et tarif découverte, pour juger la méthode sur pièces avant d'engager une analyse complète.
 
@@ -92,4 +92,6 @@ Un devis précis est établi après l'appel découverte, sans engagement.
 Trente minutes pour définir le périmètre de votre analyse.
 
 [Réserver un appel](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-fr.qmd >}}
 :::

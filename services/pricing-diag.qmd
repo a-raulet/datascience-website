@@ -66,7 +66,7 @@ Vous recevez le rapport final et nous faisons une session de restitution de 45 m
 
 ---
 
-## Exemple de livrable
+## Exemple de livrable {#livrable}
 
 Un rapport PricingDiag type contient :
 
@@ -104,7 +104,7 @@ Pour être clair sur le périmètre : je livre une analyse quantitative de prix 
 
 ---
 
-## Tarifs et délais
+## Tarifs et délais {#tarifs}
 
 | Format | Périmètre | Délai |
 |---|---|---|
@@ -121,4 +121,6 @@ Un devis précis est établi après l'appel découverte, sans engagement.
 Trente minutes suffisent pour savoir si PricingDiag est pertinent dans votre situation.
 
 [Réserver un appel](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-fr.qmd >}}
 :::

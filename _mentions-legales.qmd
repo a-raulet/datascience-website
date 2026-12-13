@@ -1,0 +1,30 @@
+---
+title: "Mentions légales et confidentialité"
+lang: fr
+search: false
+format:
+  html:
+    toc: false
+---
+
+<!-- GABARIT NON RENDU (préfixe _). Compléter les marqueurs, renommer en
+     mentions-legales.qmd, créer les versions .en/.ja, puis ajouter le lien
+     dans page-footer (_quarto.yml). -->
+
+## Éditeur
+
+Arnaud Raulet, [À COMPLÉTER : statut juridique et numéro d'immatriculation]
+Adresse : [À COMPLÉTER]
+Contact : arnaud@consulting.arnaudraulet.com
+
+## Hébergement
+
+Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis. [À VÉRIFIER : adresse à jour sur netlify.com]
+
+## Mesure d'audience
+
+Ce site utilise Umami, un outil de mesure d'audience sans cookie qui ne collecte aucune donnée personnelle et respecte le réglage « Do Not Track » du navigateur. Les statistiques sont agrégées et anonymes.
+
+## Formulaire de contact
+
+Les informations saisies dans le formulaire (email, entreprise, message) servent uniquement à répondre à votre demande. Elles sont transmises par Netlify et conservées [À COMPLÉTER : durée de conservation]. Vous pouvez en demander la suppression à l'adresse ci-dessus.

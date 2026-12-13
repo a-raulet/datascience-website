@@ -98,4 +98,6 @@ JapanTechRadarを軸とした、定期的な技術動向レポート。
 30分ほどお話しすれば、ご要望を整理し、お役に立てるかどうかが見えてきます。
 
 [相談を予約する](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-ja.qmd >}}
 :::

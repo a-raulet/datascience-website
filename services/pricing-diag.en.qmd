@@ -66,7 +66,7 @@ You receive the final report and we hold a 45-minute session to answer your ques
 
 ---
 
-## Sample deliverable
+## Sample deliverable {#livrable}
 
 A typical PricingDiag report contains:
 
@@ -104,7 +104,7 @@ To be clear on scope: I deliver a quantitative pricing analysis and its conclusi
 
 ---
 
-## Pricing and timeline
+## Pricing and timeline {#tarifs}
 
 | Format | Scope | Timeline |
 |---|---|---|
@@ -121,4 +121,6 @@ A precise quote is provided after the discovery call, with no commitment require
 Thirty minutes is enough to know whether PricingDiag fits your situation.
 
 [Book a discovery call](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-en.qmd >}}
 :::

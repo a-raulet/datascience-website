@@ -60,9 +60,21 @@
   ];
   var cur = LANGS.find(function(l) { return l.code === lang; }) || LANGS[0];
 
+  /* Forme canonique d'un chemin pour l'analytics : Netlify sert /about et
+     /about.html (et /services/ et /services/index.html) en 200, ce qui
+     fragmenterait les stats. On aligne sur la forme extensionless de prod :
+     /about.html -> /about, /services/index.html -> /services/, /index -> /.
+     /index.en(.html) reste /index.en (URL réelle de la home EN). */
+  function normalizePath(p) {
+    p = (p || '/').replace(/\.html$/, '');
+    p = p.replace(/\/index$/, '/');
+    return p || '/';
+  }
+
   /* Source de vérité unique pour le tracker : pas de duplication de detectLang ailleurs. */
   window.detectLang = detectLang;
   window.siteLang = lang;
+  window.normalizePath = normalizePath;
 
   /* Note: Quarto applique smart quotes, donc 'Vue d’ensemble' (U+2019) */
   var NAV_LABELS = {
