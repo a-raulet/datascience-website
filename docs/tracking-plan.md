@@ -129,7 +129,7 @@ Umami SaaS ne permet pas d'importer des dashboards en YAML ; il faut les créer 
 - **Pas de PII** : aucun email, aucun nom, aucun ID client transitant dans les events. La query string est explicitement exclue du `page` envoyé (peut contenir des tokens de redirection).
 - **Pas de A/B testing intégré** : si besoin un jour, on instrumentera explicitement, on ne se base pas sur des cookies persistants.
 
-Ces choix sont volontaires et constituent une posture défendable face à un prospect ou un auditeur : *"je vends de la rigueur analytique et je l'applique à mon propre site — pas de tracking en excès, des métriques qui pilotent une décision."*
+Ces choix sont volontaires.
 
 ## 6. Convention de naming (à respecter pour toute évolution)
 
