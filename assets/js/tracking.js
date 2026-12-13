@@ -49,9 +49,11 @@
   }
 
   function page() {
-    // Pathname pour Umami : laisse le serveur recouper avec ses propres
-    // dimensions URL. Pas de query string (PII potentielle, et bruit).
-    return window.location.pathname;
+    // Pathname pour Umami, sous la même forme canonique que les pageviews
+    // (normalizePath, exposé par nav-i18n.html : /about.html -> /about).
+    // Pas de query string (PII potentielle, et bruit).
+    var p = window.location.pathname;
+    return typeof window.normalizePath === 'function' ? window.normalizePath(p) : p;
   }
 
   function track(name, data) {
@@ -232,7 +234,12 @@
     if (!sessionStorage.getItem('session_context_sent')) {
       var ref = document.referrer;
       var refCat = 'direct';
-      if (ref) {
+      // Un utm_source explicite prime sur le referrer : l'app LinkedIn et les
+      // clients mail n'en transmettent souvent aucun (trafic classé direct).
+      var utm = (urlParams.get('utm_source') || '').toLowerCase();
+      if (/^(linkedin|newsletter|japanorama|signature|github)$/.test(utm)) {
+        refCat = utm;
+      } else if (ref) {
         try {
           var refHost = new URL(ref).hostname;
           if (refHost === window.location.hostname) {
@@ -243,6 +250,10 @@
             refCat = 'linkedin';
           } else if (/github\./.test(refHost)) {
             refCat = 'github';
+          } else if (/(^|\.)japanorama\.fr$/.test(refHost)) {
+            refCat = 'japanorama';
+          } else if (/(^|\.)buttondown\.(com|email)$/.test(refHost)) {
+            refCat = 'newsletter';
           } else if (/(^|\.)(x|twitter|facebook|reddit|mastodon|bsky)\./.test(refHost)) {
             refCat = 'social';
           } else {

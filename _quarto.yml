@@ -59,8 +59,8 @@ format:
     code-fold: true
     html-math-method: katex
     include-in-header:
-      - file: _includes/umami.html
       - file: _includes/nav-i18n.html
+      - file: _includes/umami.html
     include-after-body:
       - file: _includes/tracking-loader.html
 

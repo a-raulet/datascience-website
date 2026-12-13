@@ -1,12 +1,40 @@
 <!--
   Umami analytics — privacy-first, no cookies, no PII.
   Cloud SaaS pour cette itération ; migration self-hosted prévue (changera seulement src + data-website-id).
-  data-do-not-track: respecte le DNT du navigateur.
-  data-domains: bloque le tracking depuis localhost / *.netlify.app / autres origines.
+
+  Chargé APRÈS _includes/nav-i18n.html (ordre dans _quarto.yml) : le loader lit
+  window.siteLang et window.normalizePath, exposés de façon synchrone par nav-i18n.
+
+  data-tag            : langue de la page (fr|en|ja), filtre disponible sur tous les rapports Umami.
+  data-exclude-search : pas de query string envoyée (PII potentielle, bruit).
+  data-before-send    : normalise l'URL (/about.html et /about comptés ensemble).
+  data-do-not-track   : respecte le DNT du navigateur.
+  data-domains        : bloque le tracking depuis localhost / *.netlify.app / autres origines.
   Plan d'événements custom : voir assets/js/tracking.js et docs/tracking-plan.md.
 -->
-<script defer
-        src="https://cloud.umami.is/script.js"
-        data-website-id="461927ce-706a-4163-b2f7-446a71842798"
-        data-do-not-track="true"
-        data-domains="arnaudraulet.com"></script>
+<script>
+(function () {
+  var norm = window.normalizePath || function (p) { return p; };
+  window.umamiBeforeSend = function (type, payload) {
+    if (payload && typeof payload.url === 'string') {
+      try {
+        var u = new URL(payload.url, window.location.origin);
+        payload.url = /^https?:/.test(payload.url)
+          ? u.origin + norm(u.pathname)
+          : norm(u.pathname);
+      } catch (e) { /* URL inattendue : on laisse telle quelle */ }
+    }
+    return payload;
+  };
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id', '461927ce-706a-4163-b2f7-446a71842798');
+  s.setAttribute('data-tag', window.siteLang || 'fr');
+  s.setAttribute('data-exclude-search', 'true');
+  s.setAttribute('data-before-send', 'umamiBeforeSend');
+  s.setAttribute('data-do-not-track', 'true');
+  s.setAttribute('data-domains', 'arnaudraulet.com');
+  document.head.appendChild(s);
+})();
+</script>
