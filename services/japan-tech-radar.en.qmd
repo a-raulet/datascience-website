@@ -42,7 +42,7 @@ In 3 to 4 weeks, I analyse the patent filings of Japanese actors in your sector.
 
 ---
 
-## Sample deliverable
+## Sample deliverable {#livrable}
 
 A typical JapanTechRadar report contains:
 
@@ -72,7 +72,7 @@ Automotive and mobility · Aerospace and defence · Energy · Advanced materials
 
 ---
 
-## Pricing and timeline
+## Pricing and timeline {#tarifs}
 
 Start with the **pilot report**: reduced scope at discovery pricing, so you can judge the method on evidence before committing to a full analysis.
 

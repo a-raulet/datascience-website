@@ -37,6 +37,11 @@ SITE_TITLES = {
 
 output_dir = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site"))
 
+# Pages techniques (noindex) : ni canonical/hreflang, ni entree de sitemap.
+# 404.html est servie par Netlify a l'URL demandee, merci* est la page de
+# confirmation du formulaire de contact.
+NOINDEX = re.compile(r"^(404|merci(\.(en|ja))?)\.html$")
+
 
 def url_path(rel: Path) -> str:
     """Chemin URL extensionless d'un fichier HTML relatif a _site."""
@@ -92,6 +97,8 @@ def process_html():
     for f in output_dir.rglob("*.html"):
         rel = f.relative_to(output_dir)
         if rel.parts and rel.parts[0] == "site_libs":
+            continue
+        if NOINDEX.match(rel.as_posix()):
             continue
         html = f.read_text(encoding="utf-8")
         if 'rel="canonical"' in html or "</head>" not in html:
@@ -157,6 +164,9 @@ def rewrite_sitemap():
         loc = re.search(r"<loc>([^<]+)</loc>", block)
         if not loc:
             return block
+        if NOINDEX.match(loc.group(1)[len(SITE_URL) + 1 :] + ".html"):
+            dropped += 1
+            return ""
         if loc.group(1) in seen:
             dropped += 1
             return ""

@@ -225,6 +225,77 @@
     if (document.visibilityState === 'hidden') reportTimeOnce();
   });
 
+  // ---- B. Sections clés des pages services ----
+  // Plus parlant que scroll_depth : voir la section tarifs signale une
+  // intention d'achat. Ancres stables posées dans les .qmd des trois langues
+  // ({#livrable}, {#tarifs}), plus le bloc de contact final.
+  // Une section compte comme vue quand son haut passe la moitié de l'écran.
+  if (/^\/services\//.test(window.location.pathname) && 'IntersectionObserver' in window) {
+    var SECTIONS = [
+      ['#livrable', 'livrable'],
+      ['#tarifs', 'tarifs'],
+      ['.contact-section', 'contact']
+    ];
+    var sectionObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        sectionObs.unobserve(e.target);
+        track('section_view', {
+          section: e.target.getAttribute('data-track-section'),
+          page: page(),
+          lang: lang()
+        });
+      });
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+    var observeSections = function () {
+      SECTIONS.forEach(function (s) {
+        var el = document.querySelector(s[0]);
+        if (!el) return;
+        el.setAttribute('data-track-section', s[1]);
+        sectionObs.observe(el);
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', observeSections);
+    } else {
+      observeSections();
+    }
+  }
+
+  // ---- A. Copie de l'adresse email ----
+  // En entreprise, mailto: échoue souvent (pas de client mail configuré) :
+  // le prospect copie l'adresse. Seul le fait de copier est envoyé, jamais
+  // le contenu de la sélection.
+  document.addEventListener('copy', function () {
+    var sel = String(window.getSelection ? window.getSelection() : '');
+    if (sel.indexOf('@consulting.arnaudraulet.com') !== -1) {
+      track('email_copy', { page: page(), lang: lang() });
+    }
+  });
+
+  // ---- A. Formulaire de contact (Netlify Forms) ----
+  // Le clic sur le bouton ne prouve rien si le formulaire est invalide :
+  // on écoute l'événement submit, qui ne part qu'une fois la validation
+  // HTML5 passée. La conversion confirmée reste la pageview /merci.
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target;
+    if (!f || !f.matches || !f.matches('form[data-netlify]')) return;
+    var svc = f.querySelector('input[name="service"]');
+    track('contact_form_submit', {
+      form: f.getAttribute('name') || 'contact',
+      service: svc ? svc.value : 'general',
+      page: page(),
+      lang: lang()
+    });
+  }, true);
+
+  // ---- B. Page 404 ----
+  // Netlify sert 404.html à l'URL demandée : le pathname est donc le lien
+  // cassé lui-même (ancienne page supprimée, lien externe erroné).
+  if (document.body && document.body.classList.contains('page-404')) {
+    track('page_not_found', { path: window.location.pathname, lang: lang() });
+  }
+
   // ---- D. Session context ----
   // 1× par session : enrichit les pageviews avec un référentiel maison
   // (catégorisation referrer, classe de device). Umami capture déjà device

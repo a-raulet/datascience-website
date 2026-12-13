@@ -1,0 +1,22 @@
+---
+title: "Page introuvable"
+pagetitle: "Page introuvable | Arnaud Raulet"
+lang: fr
+body-classes: page-404
+search: false
+format:
+  html:
+    toc: false
+    include-in-header:
+      text: '<meta name="robots" content="noindex">'
+---
+
+Cette page n'existe pas ou a été déplacée.
+
+[Accueil](/){.btn .btn-primary} [Services](/services/){.btn .btn-outline-secondary}
+
+------------------------------------------------------------------------
+
+This page does not exist or has moved. [Home](/index.en) · [Services](/services/index.en)
+
+このページは存在しないか、移動しました。[ホーム](/index.ja) · [サービス](/services/index.ja)
