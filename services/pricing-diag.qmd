@@ -121,4 +121,6 @@ Un devis précis est établi après l'appel découverte, sans engagement.
 Trente minutes suffisent pour savoir si PricingDiag est pertinent dans votre situation.
 
 [Réserver un appel](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-fr.qmd >}}
 :::

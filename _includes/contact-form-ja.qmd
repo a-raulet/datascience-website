@@ -1,0 +1,34 @@
+::: contact-note
+お打ち合わせの後、対象範囲・納期・料金を記載した書面のご提案をお送りします。ご要望に応じて、データをお預かりする前に秘密保持契約を締結いたします。
+
+メールでのご連絡はこちら： [arnaud@consulting.arnaudraulet.com](mailto:arnaud@consulting.arnaudraulet.com)
+:::
+
+```{=html}
+<!-- Netlify Forms : détecté au déploiement (data-netlify). Champs identiques dans les trois langues.
+     service et page sont remplis par le script ci-dessous ; contact_form_submit est émis par tracking.js. -->
+<details class="contact-form-wrap">
+  <summary>書面でのご相談をご希望の方はこちら</summary>
+  <form name="contact" method="POST" action="/merci.ja" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+    <input type="hidden" name="form-name" value="contact">
+    <input type="hidden" name="lang" value="ja">
+    <input type="hidden" name="service" value="general">
+    <input type="hidden" name="page" value="">
+    <p class="visually-hidden"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label>会社のメールアドレス<input type="email" name="email" required autocomplete="email" placeholder="name@company.co.jp"></label>
+    <label>会社名（任意）<input type="text" name="entreprise" autocomplete="organization"></label>
+    <label>ご相談内容（数行で結構です）<textarea name="message" rows="4" required placeholder="業界、ご検討中の意思決定、期限など"></textarea></label>
+    <button type="submit" class="btn btn-primary">送信する</button>
+    <p class="contact-form-privacy">ご入力いただいた情報は、ご返信のためにのみ使用いたします。</p>
+  </form>
+</details>
+<script>
+(function () {
+  var f = document.currentScript.previousElementSibling.querySelector('form');
+  var p = window.location.pathname;
+  f.elements.page.value = window.normalizePath ? window.normalizePath(p) : p;
+  var m = p.match(/\/services\/(japan-tech-radar|pricing-diag)/);
+  if (m) f.elements.service.value = m[1] === 'japan-tech-radar' ? 'jtr' : 'pricing';
+})();
+</script>
+```

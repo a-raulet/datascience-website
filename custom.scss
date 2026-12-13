@@ -431,6 +431,65 @@ main table {
   margin: 0.75rem 0 0;
 }
 
+// Bloc contact : note de confiance, email en clair, formulaire repliable
+.contact-note {
+  max-width: 36rem;
+  margin: 1.25rem auto 0;
+  font-size: 0.92rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+.contact-note a {
+  color: $warm-white;
+  user-select: all; // un clic sélectionne toute l'adresse, prête à copier
+}
+.contact-form-wrap {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+.contact-form-wrap summary {
+  cursor: pointer;
+  text-align: center;
+  color: $warm-white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: $warm-white;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid $line;
+  border-radius: $border-radius;
+  background: #fff;
+  color: $text-main;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid $vermillon;
+  outline-offset: 1px;
+  border-color: $vermillon;
+}
+.contact-form .btn {
+  align-self: flex-start;
+}
+.contact-form-privacy {
+  font-size: 0.8rem;
+  color: rgba(244, 239, 230, 0.65);
+  margin: 0;
+}
+
 // ---------------------------------------------------------------------------
 // Separateurs de section : hairline pleine largeur, pas la regle Bootstrap
 // ---------------------------------------------------------------------------

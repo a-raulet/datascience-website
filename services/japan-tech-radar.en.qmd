@@ -92,4 +92,6 @@ A precise quote is provided after the discovery call, with no commitment require
 Thirty minutes to define the scope of your analysis.
 
 [Book a discovery call](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-en.qmd >}}
 :::

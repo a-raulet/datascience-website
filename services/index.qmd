@@ -98,4 +98,6 @@ Accès continu à l'expertise pour vos décisions ad hoc.
 Trente minutes pour cadrer votre besoin et voir si je peux vous aider.
 
 [Réserver un appel](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-fr.qmd >}}
 :::

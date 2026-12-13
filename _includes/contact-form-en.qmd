@@ -1,0 +1,34 @@
+::: contact-note
+After the call, you receive a written proposal: scope, timeline, price. Non-disclosure agreement signed before any data is shared, on request.
+
+Or write directly to [arnaud@consulting.arnaudraulet.com](mailto:arnaud@consulting.arnaudraulet.com)
+:::
+
+```{=html}
+<!-- Netlify Forms : détecté au déploiement (data-netlify). Champs identiques dans les trois langues.
+     service et page sont remplis par le script ci-dessous ; contact_form_submit est émis par tracking.js. -->
+<details class="contact-form-wrap">
+  <summary>Prefer writing? Ask your question here.</summary>
+  <form name="contact" method="POST" action="/merci.en" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+    <input type="hidden" name="form-name" value="contact">
+    <input type="hidden" name="lang" value="en">
+    <input type="hidden" name="service" value="general">
+    <input type="hidden" name="page" value="">
+    <p class="visually-hidden"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label>Work email<input type="email" name="email" required autocomplete="email" placeholder="name@company.com"></label>
+    <label>Company (optional)<input type="text" name="entreprise" autocomplete="organization"></label>
+    <label>Your question, in a few lines<textarea name="message" rows="4" required placeholder="Sector, decision to make, deadline."></textarea></label>
+    <button type="submit" class="btn btn-primary">Send</button>
+    <p class="contact-form-privacy">Your details are used only to reply to you.</p>
+  </form>
+</details>
+<script>
+(function () {
+  var f = document.currentScript.previousElementSibling.querySelector('form');
+  var p = window.location.pathname;
+  f.elements.page.value = window.normalizePath ? window.normalizePath(p) : p;
+  var m = p.match(/\/services\/(japan-tech-radar|pricing-diag)/);
+  if (m) f.elements.service.value = m[1] === 'japan-tech-radar' ? 'jtr' : 'pricing';
+})();
+</script>
+```

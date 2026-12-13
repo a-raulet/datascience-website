@@ -274,12 +274,13 @@
   });
 
   // ---- A. Formulaire de contact (Netlify Forms) ----
+  // Ciblé par classe : Netlify retire data-netlify du HTML déployé.
   // Le clic sur le bouton ne prouve rien si le formulaire est invalide :
   // on écoute l'événement submit, qui ne part qu'une fois la validation
   // HTML5 passée. La conversion confirmée reste la pageview /merci.
   document.addEventListener('submit', function (ev) {
     var f = ev.target;
-    if (!f || !f.matches || !f.matches('form[data-netlify]')) return;
+    if (!f || !f.matches || !f.matches('form.contact-form')) return;
     var svc = f.querySelector('input[name="service"]');
     track('contact_form_submit', {
       form: f.getAttribute('name') || 'contact',

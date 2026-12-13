@@ -116,4 +116,6 @@ PricingDiagは、以下に該当する**CEO、COO、営業責任者**向けに�
 30分ほどで、PricingDiagがお客様の状況に適しているかどうかが見えてきます。
 
 [相談を予約する](https://calendar.proton.me/bookings#gPWWfQkkEM7z906Dtp4ZC4sKqhWjD5xr9wspfwrxwK0=){.btn .btn-primary .btn-lg}
+
+{{< include ../_includes/contact-form-ja.qmd >}}
 :::
