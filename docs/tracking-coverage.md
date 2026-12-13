@@ -1,5 +1,12 @@
 # Tracking — état de couverture et reprise
 
+## État au 2026-12-13
+
+- Branche `feat/tracking-conversion` : loader Umami (`data-tag`, URL normalisées), events `section_view`, `email_copy`, `contact_form_submit`, `page_not_found`, formulaire Netlify Forms + pages `/merci`, page 404.
+- **Testé en local** (Chromium headless, `_site` servi en HTTP, `?debug=tracking`) : `page_not_found` sur `/404.html`, `session_context`, `scroll_depth`, `section_view` (arrivée sur `#tarifs`), remplissage des champs cachés du formulaire (`lang`, `service`, `page`) sur `/index.en` et `/services/pricing-diag.ja`. Normalisation d'URL testée sous Node sur 13 cas.
+- **Non testé** : `email_copy`, `contact_form_submit` (interaction réelle nécessaire), réception côté Umami, filtre par tag, soumission Netlify Forms (preview Netlify requise).
+- La matrice ci-dessous date de mai 2026 ; la checklist `docs/tracking-validation-2026-05.md` reste à dérouler en prod.
+
 ## État au 2026-05-16 (handoff)
 
 - **Branche actuelle** : `feat/tracking-instrumentation` (3 commits, working tree clean).
